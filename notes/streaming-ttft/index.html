@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Measuring streaming TTFT and structured JSON reliability across Grok and OpenAI-compatible APIs in the browser | Sbun Builds</title>
+  <meta name="description" content="Where the stopwatch starts, what counts as visible text, and why a parseable reply can still fail.">
+  <link rel="canonical" href="https://sbunbuilds.github.io/notes/streaming-ttft/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Measuring streaming TTFT and structured JSON reliability across Grok and OpenAI-compatible APIs in the browser | Sbun Builds">
+  <meta property="og:description" content="Where the stopwatch starts, what counts as visible text, and why a parseable reply can still fail.">
+  <meta property="og:url" content="https://sbunbuilds.github.io/notes/streaming-ttft/">
+  <meta property="og:image" content="https://sbunbuilds.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@sbunbuilds">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sbunbuilds.github.io/#sbun","name":"Sbun","url":"https://sbunbuilds.github.io/","sameAs":["https://github.com/sbunbuilds","https://x.com/sbunbuilds"]},{"@type":"WebSite","@id":"https://sbunbuilds.github.io/#site","name":"Sbun Builds","url":"https://sbunbuilds.github.io/","author":{"@id":"https://sbunbuilds.github.io/#sbun"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="../../"><img src="../../assets/mark.svg" width="34" height="34" alt="">Sbun Builds</a>
+    <nav aria-label="Portfolio"><a href="../../#projects">Projects</a><a href="../../#notes">Build notes</a></nav>
+  </header>
+  <main id="main">
+    <article class="reading"><a href="../../#notes">← Build notes</a><small>Note 02 / Sbun</small><h1>Measuring streaming TTFT and structured JSON reliability across Grok and OpenAI-compatible APIs in the browser</h1>
+      <p>Two streams can print the same answer and feel quite different to the person watching. One puts a word on screen almost immediately and takes its time over the rest. The other holds a blank line for a while and then fills the paragraph in a rush. When I compare Grok with another OpenAI-compatible endpoint in llm-race, that blank line is the part I want to measure first.</p>
+      <p>I start the browser clock just before dispatching the request. Receiving headers is worth its own timestamp. So is receiving the first response byte. Neither tells me when I have something to show. A chat completion stream can open with a role delta, an empty content string, or a comment that keeps the connection alive. In llm-race the first nonempty content or reasoning delta stops the first-token clock. A model that reasons before it writes can therefore register a first token before its answer appears. I call that definition out because it includes the network trip and browser work.</p>
+      <p>The easiest way to get a convincing but wrong number is to confuse a read from the network with an event. A single read might end halfway through a UTF-8 character, halfway through a line, or between the carriage return and line feed of a delimiter. It might also contain three complete events. A streaming text decoder handles the character boundary. The event reader still needs to keep an unfinished line, recognise a blank line as the end of an event, and join its data fields before trying to parse the payload.</p>
+      <p>One check I like uses the same short response twice. Feed it to the reader in one piece, then feed it one byte at a time, including a multibyte character in the content. The assembled answer should be identical. A terminal marker belongs to the stream protocol. A connection that closes halfway through an event needs a distinct outcome, even if the words already on screen look plausible.</p>
+      <p>Structured output gives me a second finish line. I assemble the assistant's content and parse it as JSON only after completion. Then I validate the value against the schema used for that run. An object with a missing required field is perfectly good JSON. So is a quoted number in a field that calls for an integer. Keeping syntax errors, schema failures and interrupted streams in separate buckets makes the results much easier to investigate.</p>
+      <p>For comparisons I keep the prompt, schema and output budget beside the timings. I also record which endpoint and model served the request and whether usage counts were supplied. Chunks are a poor substitute for tokens when calculating output speed. The tool estimates a token per four Unicode code points and excludes the first batch when computing the rate. With only one arrival there is no interval to measure, so the rate stays blank. A few repeated runs from the same browser tell me more about the wait at my desk than a single impressive number copied out of context.</p>
+    </article>
+  </main>
+  <footer><span>Built by Sbun</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

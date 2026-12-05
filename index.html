@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sbun Builds | Open-source browser tools</title>
+  <meta name="description" content="Independent browser tools for measuring AI streams and crafting shortcut badges. Projects and engineering notes by Sbun.">
+  <link rel="canonical" href="https://sbunbuilds.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sbun Builds | Open-source browser tools">
+  <meta property="og:description" content="Independent browser tools for measuring AI streams and crafting shortcut badges. Projects and engineering notes by Sbun.">
+  <meta property="og:url" content="https://sbunbuilds.github.io/">
+  <meta property="og:image" content="https://sbunbuilds.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@sbunbuilds">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sbunbuilds.github.io/#sbun","name":"Sbun","url":"https://sbunbuilds.github.io/","sameAs":["https://github.com/sbunbuilds","https://x.com/sbunbuilds"]},{"@type":"WebSite","@id":"https://sbunbuilds.github.io/#site","name":"Sbun Builds","url":"https://sbunbuilds.github.io/","author":{"@id":"https://sbunbuilds.github.io/#sbun"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="./"><img src="./assets/mark.svg" width="34" height="34" alt="">Sbun Builds</a>
+    <nav aria-label="Portfolio"><a href="./#projects">Projects</a><a href="./#notes">Build notes</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div><h1>Hi, I'm Sbun</h1>
+        <p class="intro"><span class="sr"> — </span>I’m an indie developer building zero-bloat browser tools. My open-source experiments turn AI streams into measurements and keyboard shortcuts into things you can hear.</p>
+        <div class="social"><a href="https://github.com/sbunbuilds">GitHub ↗</a><a href="https://x.com/sbunbuilds">X ↗</a></div>
+      </div>
+      <nav class="instrument" aria-label="Project shortcuts"><div class="plate">
+        <a class="key color-0" href="#llm-race"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h3l2-6 3 11 3-9 2 4h3"/></svg><span>Stream</span></a>
+        <a class="key color-1" href="#keycap-craft"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13l2-9h10l2 9z M5 11h8 M7 6v3l4-3"/></svg><span>Keycap</span></a>
+        <a class="key color-2" href="notes/zero-login/"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h8v3 M11 12v3H3z M7 9h9m-3-3 3 3-3 3"/></svg><span>Zero-login</span></a>
+        <a class="key color-3" href="notes/streaming-ttft/"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H4v4l-2 2 2 2v4h2 M12 3h2v4l2 2-2 2v4h-2"/></svg><span>Spec</span></a>
+      </div></nav>
+    </section>
+    <section id="projects"><h2>Projects I Maintain</h2><div class="tool-grid">
+      <article class="tool" id="llm-race">
+        <h3>llm-race</h3>
+        <p>Which model starts answering first, and which answer actually fits the schema? Race Grok against an OpenAI-compatible endpoint in the same browser tab.</p>
+        <dl>
+          <dt>Under the hood</dt><dd>Native JavaScript reads server-sent events, times the first content or reasoning delta, then checks the assembled answer against a JSON Schema subset.</dd>
+          <dt>Data path</dt><dd>Bring your own key. Live requests go straight to the endpoints you choose. A scripted replay runs offline without credentials.</dd>
+          <dt>Test bench</dt><dd>40 offline checks cover stream boundaries, timing arithmetic, schema validation and repository integrity.</dd>
+        </dl>
+        <small class="release">Repository &amp; demo · Shipping this week</small>
+      </article>
+      <article class="tool" id="keycap-craft">
+        <h3>keycap-craft</h3>
+        <p>Press a shortcut, hear the downstroke and release, then take the keys into your README as a badge or native <code>&lt;kbd&gt;</code> markup.</p>
+        <dl>
+          <dt>Under the hood</dt><dd>SVG sets the key geometry, Canvas rasterizes the PNG, and Web Audio combines filtered noise with a pitched oscillator for each switch.</dd>
+          <dt>Data path</dt><dd>Keys, sound synthesis and exports stay in the tab. The workbench needs neither an upload service nor a sound library.</dd>
+          <dt>Test bench</dt><dd>43 offline checks cover shortcut parsing, layout bounds, escaped legends, switch envelopes and export geometry.</dd>
+        </dl>
+        <small class="release">Repository &amp; demo · Shipping this week</small>
+      </article>
+    </div></section>
+    <section id="notes"><h2>Build notes</h2>
+      <article class="note-row"><small>Note 01</small><div><h3><a href="notes/zero-login/">Why I keep shipping zero-login, single-purpose browser utilities</a></h3><p>How a shortcut badge travels from a key press to a README, and what the browser can keep to itself.</p></div></article>
+      <article class="note-row"><small>Note 02</small><div><h3><a href="notes/streaming-ttft/">Measuring streaming TTFT and structured JSON reliability across Grok and OpenAI-compatible APIs in the browser</a></h3><p>Where the stopwatch starts, what counts as visible text, and why a parseable reply can still fail.</p></div></article>
+    </section>
+  </main>
+  <footer><span>Built by Sbun</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

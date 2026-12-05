@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Why I keep shipping zero-login, single-purpose browser utilities | Sbun Builds</title>
+  <meta name="description" content="How a shortcut badge travels from a key press to a README, and what the browser can keep to itself.">
+  <link rel="canonical" href="https://sbunbuilds.github.io/notes/zero-login/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why I keep shipping zero-login, single-purpose browser utilities | Sbun Builds">
+  <meta property="og:description" content="How a shortcut badge travels from a key press to a README, and what the browser can keep to itself.">
+  <meta property="og:url" content="https://sbunbuilds.github.io/notes/zero-login/">
+  <meta property="og:image" content="https://sbunbuilds.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@sbunbuilds">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sbunbuilds.github.io/#sbun","name":"Sbun","url":"https://sbunbuilds.github.io/","sameAs":["https://github.com/sbunbuilds","https://x.com/sbunbuilds"]},{"@type":"WebSite","@id":"https://sbunbuilds.github.io/#site","name":"Sbun Builds","url":"https://sbunbuilds.github.io/","author":{"@id":"https://sbunbuilds.github.io/#sbun"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="../../"><img src="../../assets/mark.svg" width="34" height="34" alt="">Sbun Builds</a>
+    <nav aria-label="Portfolio"><a href="../../#projects">Projects</a><a href="../../#notes">Build notes</a></nav>
+  </header>
+  <main id="main">
+    <article class="reading"><a href="../../#notes">← Build notes</a><small>Note 01 / Sbun</small><h1>Why I keep shipping zero-login, single-purpose browser utilities</h1>
+      <p>The first thing I wanted from keycap-craft was a line for a README. Someone reading a keyboard shortcut should be able to tell which keys to hold together. The person writing the instructions should be able to paste the result straight into an editor. That gave me a small design test before I had drawn a single key. Could I describe exactly what someone would take away when they closed the tab?</p>
+      <p>Start with the simplest export. A pair of HTML key labels takes a few bytes and inherits the styling of the page where it lands. That is often all a shortcut needs. A picture earns its extra weight when the shape or spacing of the keys carries meaning. For that case I want the vector and raster versions to agree down to the last key, including the width of a long legend like Shift.</p>
+      <p>Keeping the badge in the browser made that easier to check. Both exports start with the same geometry. The PNG step draws the vector onto a canvas at twice the output size. To catch a clipped edge I can give the renderer one unusually wide key, turn the backplate off, and inspect the transparent margin. I can run the same case again without recovering a saved drawing from a service.</p>
+      <p>The sound follows a different path. A switch can feel heavy on the way down and light on the way back up, even when the drawing barely moves. Synthesizing those strokes on demand means the tool can stay quiet until the first press. It also puts the volume control where it belongs. Turning a switch down changes the sound at my desk and leaves the exported badge alone.</p>
+      <p>I apply that test to frameworks too. A button that downloads a file ought to earn its place on the page before a component library earns its place in the download. My first pass is ordinary HTML with real links, labelled controls and a result I can copy. If the interaction grows complicated enough to justify more machinery, I have something concrete to measure the extra code against.</p>
+      <p>There is a small test I use when looking at a finished tool. Imagine a friend sends you the link while you are halfway through another job. Can you arrive with your own input, recognise a good result and take it away with you? If the answer depends on remembering how the site works when you return next month, there is still something on the screen I can simplify.</p>
+    </article>
+  </main>
+  <footer><span>Built by Sbun</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
