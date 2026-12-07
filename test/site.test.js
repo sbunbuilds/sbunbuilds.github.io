@@ -20,6 +20,10 @@ const files = inventory();
 const pages = files.filter((name) => name.endsWith(".html"));
 const home = read("index.html");
 const profiles = ["https://github.com/sbunbuilds", "https://x.com/sbunbuilds"];
+const externalProjects = [
+  "https://sbunbuilds.github.io/keycap-craft/",
+  "https://github.com/sbunbuilds/keycap-craft"
+];
 
 function tags(html, name) {
   const matches = html.matchAll(new RegExp("<" + name + "\\b([^>]*)>", "gi"));
@@ -31,6 +35,7 @@ function tags(html, name) {
 
 function checkLocal(page, reference) {
   const url = new URL(reference, new URL(page, origin));
+  if (externalProjects.includes(url.href)) return;
   if (url.origin !== new URL(origin).origin) return;
   let name = decodeURIComponent(url.pathname.slice(1));
   if (url.pathname.endsWith("/")) name += "index.html";
@@ -91,25 +96,36 @@ for (const page of pages) {
   }
 }
 
-test("All external page links point to public profiles", () => {
+test("All external page links point to public profiles or published projects", () => {
+  const allowed = [...profiles, ...externalProjects];
   for (const page of pages) {
     for (const { href } of tags(read(page), "a")) {
       const url = new URL(href, origin);
-      if (url.origin !== new URL(origin).origin) assert.ok(profiles.includes(url.href), href);
+      if (url.origin !== new URL(origin).origin || externalProjects.includes(url.href)) {
+        assert.ok(allowed.includes(url.href), href);
+      }
     }
   }
   const destinations = tags(home, "a").map(({ href }) => href);
-  for (const profile of profiles) assert.ok(destinations.includes(profile));
+  for (const target of allowed) assert.ok(destinations.includes(target), target);
 });
 
-for (const project of ["llm-race", "keycap-craft"]) {
-  test(project + " has release status and no unpublished links", () => {
-    const card = home.match(new RegExp('<article[^>]*id="' + project + '"[^>]*>([\\s\\S]*?)</article>'))?.[1];
-    assert.ok(card);
-    assert.ok(card.includes("Shipping this week"));
-    assert.equal(tags(card, "a").length, 0);
-  });
-}
+test("llm-race has release status and no unpublished links", () => {
+  const card = home.match(/<article[^>]*id="llm-race"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card);
+  assert.ok(card.includes("Shipping this week"));
+  assert.equal(tags(card, "a").length, 0);
+});
+
+test("keycap-craft links to its live demo and repository", () => {
+  const card = home.match(/<article[^>]*id="keycap-craft"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card);
+  assert.ok(!card.includes("Shipping this week"));
+  assert.deepEqual(tags(card, "a").map(({ href }) => href), [
+    "https://sbunbuilds.github.io/keycap-craft/",
+    "https://github.com/sbunbuilds/keycap-craft"
+  ]);
+});
 
 test("The sitemap and crawl rules cover all pages", () => {
   const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
