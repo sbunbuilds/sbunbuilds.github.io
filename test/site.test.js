@@ -21,6 +21,8 @@ const pages = files.filter((name) => name.endsWith(".html"));
 const home = read("index.html");
 const profiles = ["https://github.com/sbunbuilds", "https://x.com/sbunbuilds"];
 const externalProjects = [
+  "https://sbunbuilds.github.io/llm-race/",
+  "https://github.com/sbunbuilds/llm-race",
   "https://sbunbuilds.github.io/keycap-craft/",
   "https://github.com/sbunbuilds/keycap-craft"
 ];
@@ -110,11 +112,14 @@ test("All external page links point to public profiles or published projects", (
   for (const target of allowed) assert.ok(destinations.includes(target), target);
 });
 
-test("llm-race has release status and no unpublished links", () => {
+test("llm-race links to its live demo and repository", () => {
   const card = home.match(/<article[^>]*id="llm-race"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card);
-  assert.ok(card.includes("Shipping this week"));
-  assert.equal(tags(card, "a").length, 0);
+  assert.ok(!card.includes("Shipping this week"));
+  assert.deepEqual(tags(card, "a").map(({ href }) => href), [
+    "https://sbunbuilds.github.io/llm-race/",
+    "https://github.com/sbunbuilds/llm-race"
+  ]);
 });
 
 test("keycap-craft links to its live demo and repository", () => {
