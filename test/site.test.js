@@ -23,6 +23,8 @@ const profiles = ["https://github.com/sbunbuilds", "https://x.com/sbunbuilds"];
 const externalProjects = [
   "https://sbunbuilds.github.io/llm-race/",
   "https://github.com/sbunbuilds/llm-race",
+  "https://sbunbuilds.github.io/json-stream-peek/",
+  "https://github.com/sbunbuilds/json-stream-peek",
   "https://sbunbuilds.github.io/keycap-craft/",
   "https://github.com/sbunbuilds/keycap-craft"
 ];
@@ -119,6 +121,16 @@ test("llm-race links to its live demo and repository", () => {
   assert.deepEqual(tags(card, "a").map(({ href }) => href), [
     "https://sbunbuilds.github.io/llm-race/",
     "https://github.com/sbunbuilds/llm-race"
+  ]);
+});
+
+test("json-stream-peek links to its live demo and repository", () => {
+  const card = home.match(/<article[^>]*id="json-stream-peek"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card);
+  assert.ok(!card.includes("Shipping this week"));
+  assert.deepEqual(tags(card, "a").map(({ href }) => href), [
+    "https://sbunbuilds.github.io/json-stream-peek/",
+    "https://github.com/sbunbuilds/json-stream-peek"
   ]);
 });
 

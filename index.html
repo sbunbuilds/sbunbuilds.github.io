@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Sbun Builds | Open-source browser tools</title>
-  <meta name="description" content="Independent browser tools for measuring AI streams and crafting shortcut badges. Projects and engineering notes by Sbun.">
+  <meta name="description" content="Independent browser tools for measuring AI streams, inspecting partial JSON and crafting shortcut badges. Projects and engineering notes by Sbun.">
   <link rel="canonical" href="https://sbunbuilds.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sbun Builds | Open-source browser tools">
-  <meta property="og:description" content="Independent browser tools for measuring AI streams and crafting shortcut badges. Projects and engineering notes by Sbun.">
+  <meta property="og:description" content="Independent browser tools for measuring AI streams, inspecting partial JSON and crafting shortcut badges. Projects and engineering notes by Sbun.">
   <meta property="og:url" content="https://sbunbuilds.github.io/">
   <meta property="og:image" content="https://sbunbuilds.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,9 +31,9 @@
       </div>
       <nav class="instrument" aria-label="Project shortcuts"><div class="plate">
         <a class="key color-0" href="#llm-race"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h3l2-6 3 11 3-9 2 4h3"/></svg><span>Stream</span></a>
+        <a class="key color-2" href="#json-stream-peek"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H5Q4 3 4 5V7Q4 9 2 9Q4 9 4 11V13Q4 15 5 15H6 M12 3H13Q14 3 14 5V7Q14 9 16 9Q14 9 14 11V13Q14 15 13 15H12"/></svg><span>JSON</span></a>
         <a class="key color-1" href="#keycap-craft"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13l2-9h10l2 9z M5 11h8 M7 6v3l4-3"/></svg><span>Keycap</span></a>
-        <a class="key color-2" href="notes/zero-login/"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h8v3 M11 12v3H3z M7 9h9m-3-3 3 3-3 3"/></svg><span>Zero-login</span></a>
-        <a class="key color-3" href="notes/streaming-ttft/"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H4v4l-2 2 2 2v4h2 M12 3h2v4l2 2-2 2v4h-2"/></svg><span>Spec</span></a>
+        <a class="key color-3" href="#notes"><svg aria-hidden="true" viewBox="0 0 18 18" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 2h7l3 3v11H4z M11 2v4h3 M7 9h4m-4 3h4"/></svg><span>Notes</span></a>
       </div></nav>
     </section>
     <section id="projects"><h2>Projects I Maintain</h2><div class="tool-grid">
@@ -46,6 +46,16 @@
           <dt>Test bench</dt><dd>40 offline checks cover stream boundaries, timing arithmetic, schema validation and repository integrity.</dd>
         </dl>
         <div class="actions release"><a href="https://sbunbuilds.github.io/llm-race/">Live demo ↗</a><a href="https://github.com/sbunbuilds/llm-race">Repository ↗</a></div>
+      </article>
+      <article class="tool" id="json-stream-peek">
+        <h3>json-stream-peek</h3>
+        <p>Inspect partial JSON as it arrives. Step through a capture or scrub the timeline to follow the oscilloscope's byte trace and read each packet's hex dump.</p>
+        <dl>
+          <dt>Under the hood</dt><dd>A dependency-free parser reads text or UTF-8 bytes incrementally. Each snapshot reports <code>activePath</code> and <code>closedPaths</code> as RFC 6901 JSON Pointers, plus the <code>repairedSuffix</code> used for the preview.</dd>
+          <dt>Data path</dt><dd>Bring your own key to stream live in the browser. <code>extractSseContent</code> pulls tool-call arguments from Grok and OpenAI-compatible streams.</dd>
+          <dt>Test bench</dt><dd>113 offline checks cover split UTF-8, partial values, tool-call deltas and the playground.</dd>
+        </dl>
+        <div class="actions release"><a href="https://sbunbuilds.github.io/json-stream-peek/">Live demo ↗</a><a href="https://github.com/sbunbuilds/json-stream-peek">Repository ↗</a></div>
       </article>
       <article class="tool" id="keycap-craft">
         <h3>keycap-craft</h3>
